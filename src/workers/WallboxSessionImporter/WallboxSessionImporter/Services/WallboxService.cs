@@ -17,14 +17,13 @@ public class WallboxService(HttpClient client, TimeProvider time)
     {
         var query = new Dictionary<string, string?>
         {
-            ["filters"] = "[]",
-            ["include"] = "charger_info,charger_config,charger_status",
+            ["filters"] = "{\"filters\":[]}",
             ["limit"] = "50",
             ["offset"] = "0",
         };
 
         return Paginate(
-            QueryHelpers.AddQueryString($"/perseus/organizations/{groupUid}/chargers", query),
+            QueryHelpers.AddQueryString($"/v4/groups/{groupUid}/chargers", query),
             WallboxJsonSerializerContext.Default.ResponseListObjectCharger,
             cancellationToken);
     }
